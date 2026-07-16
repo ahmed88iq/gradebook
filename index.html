@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="سجل الدرجات" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#1F3B36" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzJBNEI0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxRjNCMzYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iNDQiIGZpbGw9InVybCgjYmcpIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwLDg4KSI+CiAgICA8cGF0aCBkPSJNMCAtMzQgTDc0IC0yIEwwIDMwIEwtNzQgLTIgWiIgZmlsbD0iI0Y0RUZFMCIvPgogICAgPHBhdGggZD0iTTAgLTM0IEw3NCAtMiBMMCAzMCBMLTc0IC0yIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I4ODYzQiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cmVjdCB4PSItNiIgeT0iMzAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIzNCIgcng9IjQiIGZpbGw9IiNCODg2M0IiLz4KICAgIDxjaXJjbGUgY3g9IjAiIGN5PSI2NiIgcj0iNyIgZmlsbD0iI0I4ODYzQiIvPgogICAgPHBhdGggZD0iTS00NiAxMiBMLTQ2IDQwIEMtNDYgNTIgLTIwIDYwIDAgNjAgQzIwIDYwIDQ2IDUyIDQ2IDQwIEw0NiAxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjRFRkUwIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAsMTUwKSI+CiAgICA8cGF0aCBkPSJNLTM4IDYgTC04IC0yMiBMOCAtNiBMMzggLTM0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCODg2M0IiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTggLTM0IEwzOCAtMzQgTDM4IC0xNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjg4NjNCIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==" />
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzJBNEI0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxRjNCMzYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iNDQiIGZpbGw9InVybCgjYmcpIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwLDg4KSI+CiAgICA8cGF0aCBkPSJNMCAtMzQgTDc0IC0yIEwwIDMwIEwtNzQgLTIgWiIgZmlsbD0iI0Y0RUZFMCIvPgogICAgPHBhdGggZD0iTTAgLTM0IEw3NCAtMiBMMCAzMCBMLTc0IC0yIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I4ODYzQiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cmVjdCB4PSItNiIgeT0iMzAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIzNCIgcng9IjQiIGZpbGw9IiNCODg2M0IiLz4KICAgIDxjaXJjbGUgY3g9IjAiIGN5PSI2NiIgcj0iNyIgZmlsbD0iI0I4ODYzQiIvPgogICAgPHBhdGggZD0iTS00NiAxMiBMLTQ2IDQwIEMtNDYgNTIgLTIwIDYwIDAgNjAgQzIwIDYwIDQ2IDUyIDQ2IDQwIEw0NiAxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjRFRkUwIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAsMTUwKSI+CiAgICA8cGF0aCBkPSJNLTM4IDYgTC04IC0yMiBMOCAtNiBMMzggLTM0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCODg2M0IiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMTggLTM0IEwzOCAtMzQgTDM4IC0xNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQjg4NjNCIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+Cg==" />
+<title>سجل درجات التلاميذ</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap');
+  :root{
+    --ink:#1F3B36; --inkSoft:#3D5C55; --paper:#F4EFE0; --paperDeep:#ECE4CC;
+    --line:#D6C9A3; --accent:#B8863B; --danger:#9C3B3B; --success:#3F6B4F;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Tajawal',sans-serif;background:var(--paper);color:var(--ink);}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  input[type=number]{-moz-appearance:textfield;}
+  button{font-family:inherit;cursor:pointer;}
+  .header{background:var(--ink);padding-bottom:10px;}
+  .header-top{padding:18px 16px 10px;display:flex;align-items:center;justify-content:space-between;}
+  .title{font-family:'Amiri',serif;color:var(--paper);font-size:20px;font-weight:700;line-height:1.1;}
+  .teacher-input{background:transparent;color:var(--paperDeep);border:none;font-size:12px;outline:none;margin-top:2px;width:180px;font-family:'Tajawal',sans-serif;}
+  .count-pill{display:flex;align-items:center;gap:4px;background:rgba(244,239,224,0.12);border-radius:999px;padding:4px 10px;color:var(--paper);font-size:12px;}
+  .sem-tabs{display:flex;gap:6px;padding:0 12px 8px;}
+  .sem-tab{flex:1;font-size:13px;padding:8px 10px;border-radius:8px;border:none;font-family:inherit;font-weight:700;}
+  .sem-tab.active{background:var(--accent);color:#fff;}
+  .sem-tab:not(.active){background:rgba(244,239,224,0.14);color:var(--paperDeep);}
+  .class-bar{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;scrollbar-width:none;}
+  .class-bar::-webkit-scrollbar{display:none;}
+  .class-chip{flex-shrink:0;font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid rgba(244,239,224,0.3);background:transparent;color:var(--paperDeep);font-family:inherit;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+  .class-chip.active{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:800;}
+  .class-chip.add{border:1px dashed rgba(244,239,224,0.5);color:var(--paper);}
+  .class-chip .chip-x{opacity:.6;font-weight:700;}
+  .tabs{display:flex;gap:4px;padding:0 12px;overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex-shrink:0;font-size:12.5px;padding:7px 12px;border-radius:10px 10px 0 0;border:none;white-space:nowrap;font-family:inherit;}
+  .tab.active{background:var(--paper);color:var(--ink);font-weight:700;margin-top:0;}
+  .tab:not(.active){background:rgba(244,239,224,0.14);color:var(--paperDeep);font-weight:500;margin-top:6px;}
+  .tab.computed:not(.active)::after{content:" ⟳";opacity:.7;}
+  .toolbar{padding:12px 12px 4px;display:flex;flex-direction:column;gap:8px;}
+  .search-box{display:flex;align-items:center;gap:8px;padding:0 12px;background:#fff;border:1px solid var(--line);border-radius:10px;height:40px;}
+  .search-box input{border:none;outline:none;background:transparent;width:100%;font-size:14px;color:var(--ink);font-family:inherit;}
+  .toolbar-row{display:flex;gap:8px;}
+  .btn-primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:700;flex:1;display:flex;align-items:center;justify-content:center;gap:5px;}
+  .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px;}
+  .add-panel{margin:8px 12px 0;display:flex;align-items:center;gap:8px;padding:8px;background:#fff;border:1px dashed var(--accent);border-radius:10px;}
+  .add-panel input{flex:1;border:none;outline:none;font-size:14px;padding:6px 8px;font-family:inherit;}
+  .icon-btn{border:none;border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;}
+  .view-toggle{display:flex;gap:6px;padding:10px 12px 0;}
+  .vt-btn{flex:1;font-size:12.5px;padding:8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--inkSoft);font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px;}
+  .vt-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .list{padding:12px;display:flex;flex-direction:column;gap:8px;}
+  .empty{text-align:center;padding:40px 10px;color:var(--inkSoft);font-size:14px;}
+  .card{background:#fff;border-radius:12px;border:1px solid var(--line);overflow:hidden;}
+  .card-row{display:flex;align-items:center;gap:8px;padding:12px;cursor:pointer;}
+  .idx{width:26px;height:26px;border-radius:50%;background:var(--paper);color:var(--ink);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .name{flex:1;font-size:14.5px;font-weight:600;color:var(--ink);}
+  .name-edit{flex:1;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:14px;font-family:inherit;}
+  .total-badge{font-weight:800;font-size:13px;border-radius:8px;padding:3px 9px;min-width:42px;text-align:center;}
+  .chev{transition:transform .15s;}
+  .chev.open{transform:rotate(180deg);}
+  .confirm-row{padding:0 12px 12px;display:flex;align-items:center;gap:8px;font-size:13px;}
+  .card-body{padding:2px 12px 12px;border-top:1px dashed var(--line);}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;}
+  .field label{font-size:11.5px;color:var(--inkSoft);display:block;margin-bottom:3px;}
+  .field span{opacity:.6;}
+  .field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:14px;text-align:center;color:var(--ink);font-family:inherit;}
+  .total-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:8px 12px;background:var(--paper);border-radius:8px;}
+  .total-row span:first-child{font-size:12.5px;color:var(--inkSoft);}
+  .total-row span:last-child{font-weight:800;font-size:16px;}
+  .notes-wrap{margin-top:8px;}
+  .notes-wrap textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:13px;resize:none;color:var(--ink);font-family:inherit;}
+  .breakdown{margin-top:10px;padding:8px 12px;background:var(--paper);border-radius:8px;font-size:12.5px;color:var(--inkSoft);display:flex;flex-direction:column;gap:4px;}
+  .breakdown b{color:var(--ink);}
+  .avg-bar{margin:0 12px 28px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--paperDeep);border-radius:10px;}
+  .avg-bar span:first-child{font-size:12.5px;color:var(--inkSoft);}
+  .avg-bar span:last-child{font-weight:800;}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:20px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,0.2);opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;}
+  .toast.show{opacity:1;}
+  .table-wrap{margin:10px 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff;}
+  table.gradetable{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap;}
+  table.gradetable th,table.gradetable td{border:1px solid var(--line);padding:5px 4px;text-align:center;}
+  table.gradetable thead th{background:var(--paperDeep);color:var(--ink);font-weight:700;font-size:11.5px;}
+  table.gradetable thead .maxrow{color:var(--accent);font-weight:800;font-size:11px;}
+  table.gradetable td.name-cell{text-align:right;padding-right:8px;font-weight:600;min-width:120px;}
+  table.gradetable input[type=number]{width:40px;border:1px solid var(--line);border-radius:6px;padding:4px 2px;text-align:center;font-size:12px;font-family:inherit;}
+  table.gradetable input[type=text]{width:100px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:11.5px;font-family:inherit;}
+  table.gradetable input.name-edit-cell{width:120px;}
+  table.gradetable tbody tr:nth-child(even){background:var(--paper);}
+  table.gradetable td.total-cell{font-weight:800;}
+  table.gradetable td.actions-cell{white-space:nowrap;}
+  table.gradetable .mini-icon{border:none;background:transparent;padding:3px;display:inline-flex;}
+  table.gradetable.compact{table-layout:fixed;font-size:9.5px;}
+  table.gradetable.compact th,table.gradetable.compact td{padding:3px 1px;}
+  table.gradetable.compact th{font-size:9px;line-height:1.2;}
+  table.gradetable.compact thead .maxrow{font-size:8px;}
+  table.gradetable.compact th:first-child,table.gradetable.compact td:first-child{width:14px;padding:3px 0;}
+  table.gradetable.compact td.name-cell{min-width:0;width:64px;max-width:64px;white-space:normal;word-break:break-word;overflow-wrap:break-word;line-height:1.25;padding-right:2px;font-size:9px;vertical-align:middle;}
+  table.gradetable.compact input[type=number]{width:21px;padding:3px 0;font-size:9.5px;border-radius:4px;}
+  table.gradetable.compact td.total-cell{font-size:10px;}
+  table.gradetable.compact td.actions-cell{padding:2px 3px;white-space:nowrap;}
+  .print-only{display:none;}
+  @media print{
+    .no-print{display:none !important;}
+    .print-only{display:block !important;}
+  }
+  table.print-table{width:100%;border-collapse:collapse;font-size:12px;}
+  table.print-table th,table.print-table td{border:1px solid #999;padding:6px 4px;text-align:center;}
+  table.print-table th{background:#eee;}
+</style>
+</head>
+<body>
+
+<div id="app" class="no-print"></div>
+<div id="printArea" class="print-only"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+// subject column order matches the school's official register sheet
+const SUBJECTS = [
+  { key: "qawaid", label: "القواعد", max: 30 },
+  { key: "insha", label: "الإنشاء", max: 20 },
+  { key: "imla", label: "الإملاء", max: 10 },
+  { key: "khat", label: "الخط", max: 10 },
+  { key: "qiraa", label: "القراءة", max: 10 },
+  { key: "mahfuzat", label: "المحفوظات", max: 10 },
+  { key: "muhadatha", label: "المحادثة", max: 10 },
+];
+const MAX_TOTAL = SUBJECTS.reduce((s,x)=>s+x.max,0);
+
+// two semesters, each with its own months + an auto-computed semester average
+const SEMESTERS = [
+  { key: "s1", label: "الفصل الأول", periods: [
+      { key: "t1_m1", label: "الشهر الأول", type: "input" },
+      { key: "t1_m2", label: "الشهر الثاني", type: "input" },
+      { key: "t1_m3", label: "الشهر الثالث", type: "input" },
+      { key: "t1_avg", label: "معدل الفصل الأول", type: "computed", of: ["t1_m1","t1_m2","t1_m3"] },
+      { key: "midyear", label: "نصف السنة", type: "single" },
+  ]},
+  { key: "s2", label: "الفصل الثاني", periods: [
+      { key: "t2_m1", label: "الشهر الأول", type: "input" },
+      { key: "t2_m2", label: "الشهر الثاني", type: "input" },
+      { key: "t2_avg", label: "معدل الفصل الثاني", type: "computed", of: ["t2_m1","t2_m2"] },
+      { key: "annual_effort", label: "السعي السنوي", type: "computed", of: ["t1_avg","midyear","t2_avg"] },
+      { key: "final_exam", label: "الامتحان النهائي", type: "single" },
+      { key: "final_grade", label: "الدرجة النهائية", type: "computed", of: ["annual_effort","final_exam"] },
+  ]},
+];
+const ALL_PERIODS = SEMESTERS.flatMap(sem => sem.periods.map(p => Object.assign({ semKey: sem.key, semLabel: sem.label }, p)));
+function periodDef(key){ return ALL_PERIODS.find(p => p.key === key); }
+
+const STORAGE_KEY = "gradebook-state-v2";
+
+let state = { teacherName:"", classes:[], currentClassId:null, students:[], scores:{} };
+let semester = "s1";
+let period = "t1_m1";
+let query = "";
+let expanded = null;
+let showAdd = false;
+let addingName = "";
+let editingId = null;
+let editingName = "";
+let confirmDeleteId = null;
+let saveTimer = null;
+let viewMode = "cards"; // 'cards' | 'table'
+let showClassAdd = false;
+let newClassGrade = "";
+let newClassSection = "";
+let confirmDeleteAll = false;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ state = Object.assign({teacherName:"",classes:[],currentClassId:null,students:[],scores:{}}, JSON.parse(raw)); }
+    else {
+      const old = localStorage.getItem("gradebook-state-v1");
+      if(old){
+        const oldState = JSON.parse(old);
+        state.teacherName = oldState.teacherName || "";
+        state.students = oldState.students || [];
+      }
+    }
+  }catch(e){ console.error("تعذر تحميل البيانات", e); }
+  if(!Array.isArray(state.classes)) state.classes = [];
+  // ترحيل: أي طالب بلا صف/شعبة صالحة يُنقل تلقائيًا إلى شعبة "بيانات سابقة" كي لا تُفقد بياناته
+  const orphans = state.students.filter(s=> !s.classId || !state.classes.find(c=>c.id===s.classId));
+  if(orphans.length>0){
+    let legacy = state.classes.find(c=>c.legacy);
+    if(!legacy){
+      legacy = { id: uid(), grade:"بيانات سابقة", section:"", legacy:true };
+      state.classes.push(legacy);
+    }
+    orphans.forEach(s=> s.classId = legacy.id);
+  }
+  if(!state.currentClassId || !state.classes.find(c=>c.id===state.currentClassId)){
+    state.currentClassId = state.classes[0] ? state.classes[0].id : null;
+  }
+}
+function scheduleSave(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){ console.error("تعذر حفظ البيانات", e); }
+  }, 300);
+}
+function uid(){ return "s_"+Math.random().toString(36).slice(2,10)+Date.now().toString(36); }
+function sortByName(list){
+  return [...list].sort((a,b)=> a.name.localeCompare(b.name, 'ar'));
+}
+function classLabel(c){
+  if(!c) return "";
+  if(c.legacy) return c.grade;
+  return c.section ? `الصف ${c.grade} - شعبة ${c.section}` : `الصف ${c.grade}`;
+}
+function currentClass(){ return state.classes.find(c=>c.id===state.currentClassId) || null; }
+function classStudents(){ return state.students.filter(s=>s.classId===state.currentClassId); }
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>t.classList.remove('show'), 2000);
+}
+function getEntry(studentId, per){
+  return (state.scores[studentId] && state.scores[studentId][per]) || { subjectScores:{}, notes:"", score:"" };
+}
+function monthTotal(studentId, per){
+  const def = periodDef(per);
+  if(def && def.type === "computed"){
+    const vals = def.of.map(k => monthTotal(studentId, k));
+    const sum = vals.reduce((a,b)=>a+b,0);
+    return Math.round(sum/vals.length);
+  }
+  if(def && def.type === "single"){
+    const e = getEntry(studentId, per);
+    return Number(e.score) || 0;
+  }
+  const e = getEntry(studentId, per);
+  return SUBJECTS.reduce((sum,s)=> sum + (Number(e.subjectScores[s.key])||0), 0);
+}
+function gradeColor(t){
+  return (Number(t)>=50) ? "var(--success)" : "var(--danger)";
+}
+function classAverage(){
+  const withData = classStudents().filter(s=>{
+    const def = periodDef(period);
+    if(def.type==="computed") return true;
+    if(def.type==="single"){
+      const e = getEntry(s.id, period);
+      return e.score !== "" && e.score !== undefined && e.score !== null;
+    }
+    const e = getEntry(s.id, period);
+    return Object.values(e.subjectScores).some(v=>v!=="" && v!==undefined);
+  });
+  if(withData.length===0) return null;
+  const sum = withData.reduce((acc,s)=>acc+monthTotal(s.id,period),0);
+  return Math.round((sum/withData.length)*10)/10;
+}
+
+// ---- mutations ----
+function updateScore(studentId, per, subjKey, rawValue, max){
+  const studentScores = state.scores[studentId] || {};
+  const entry = { subjectScores: Object.assign({}, (studentScores[per]||{}).subjectScores), notes: (studentScores[per]||{}).notes || "" };
+  let val = rawValue === "" ? "" : Number(rawValue);
+  if(val !== "" && !Number.isNaN(val)) val = Math.max(0, Math.min(max, val));
+  entry.subjectScores[subjKey] = val;
+  studentScores[per] = entry;
+  state.scores[studentId] = studentScores;
+  scheduleSave();
+  const badge = document.getElementById('total-'+studentId);
+  if(badge){
+    const t = monthTotal(studentId, period);
+    badge.textContent = t;
+    badge.style.color = gradeColor(t);
+  }
+  const tv = document.getElementById('totalval-'+studentId);
+  if(tv){ const t = monthTotal(studentId, period); tv.textContent = t+" / "+MAX_TOTAL; tv.style.color = gradeColor(t); }
+  const avg = document.getElementById('classAverage');
+  if(avg){ const a = classAverage(); avg.textConte
